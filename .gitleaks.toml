@@ -1,0 +1,36 @@
+# Gitleaks configuration for FrameNotes
+title = "FrameNotes Secret Scanning Config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "google-api-key"
+description = "Google / Gemini API Key"
+regex = '''AIza[0-9A-Za-z\-_]{35}'''
+tags = ["key", "gemini", "google"]
+
+[[rules]]
+id = "local-windows-user-path"
+description = "Hardcoded Windows user path"
+regex = '''[A-Za-z]:\\Users\\[^\\/"'\s]+'''
+tags = ["pii", "path"]
+
+[[rules]]
+id = "local-unix-home-path"
+description = "Hardcoded macOS/Linux home path"
+regex = '''(?:/Users/|/home/)[A-Za-z0-9._-]+'''
+tags = ["pii", "path"]
+
+[allowlist]
+description = "Allow placeholder examples and lockfiles"
+paths = [
+  '''\.env\.example$''',
+  '''config\.example\.json$''',
+  '''package-lock\.json$''',
+  '''\.gitleaks\.toml$'''
+]
+regexes = [
+  '''YOUR_GEMINI_API_KEY_HERE''',
+  '''AIzaSy\.\.\.'''
+]

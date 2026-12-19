@@ -1,0 +1,6 @@
+{
+  "appName": { "message": "FrameNotes" },
+  "appDescription": { "message": "Визуальный ИИ-конспектировщик видео с прямой синхронизацией в Obsidian." },
+  "takeNotes": { "message": "Делать заметки" }
+}
+

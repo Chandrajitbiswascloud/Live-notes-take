@@ -1,0 +1,6 @@
+{
+  "appName": { "message": "FrameNotes" },
+  "appDescription": { "message": "Tomador de notas visual con IA que mira videos y sincroniza con Obsidian." },
+  "takeNotes": { "message": "Tomar notas" }
+}
+

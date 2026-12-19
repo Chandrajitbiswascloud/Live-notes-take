@@ -1,0 +1,23 @@
+{
+  "appName": {
+    "message": "FrameNotes",
+    "description": "The name of the extension."
+  },
+  "appDescription": {
+    "message": "Visual AI note-taker that watches videos, captures code & math, and syncs directly to your local Obsidian vault.",
+    "description": "The description of the extension."
+  },
+  "takeNotes": {
+    "message": "Take Notes",
+    "description": "Button text to open side panel."
+  },
+  "snapAndExplain": {
+    "message": "Snap & AI",
+    "description": "Button text to capture frame and explain."
+  },
+  "syncToObsidian": {
+    "message": "Sync to Obsidian",
+    "description": "Action to save note in Obsidian."
+  }
+}
+

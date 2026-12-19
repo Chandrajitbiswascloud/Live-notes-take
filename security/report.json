@@ -1,0 +1,41 @@
+{
+  "timestamp": "2026-12-19T16:07:37.488Z",
+  "passed": true,
+  "summary": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "info": 4
+  },
+  "findings": [
+    {
+      "severity": "INFO",
+      "category": "CSP",
+      "file": "manifest.json",
+      "message": "Strict Manifest V3 CSP confirmed: script-src 'self'; object-src 'self';",
+      "recommendation": "Maintain strict CSP policy without remote script origins."
+    },
+    {
+      "severity": "INFO",
+      "category": "Permissions",
+      "file": "manifest.json",
+      "message": "Validated permissions: [sidePanel, activeTab, storage, scripting]",
+      "recommendation": "Permissions adhere to principle of least privilege."
+    },
+    {
+      "severity": "INFO",
+      "category": "Dependencies",
+      "file": "package-lock.json",
+      "message": "Audited packages: Critical: 0, High: 0, Moderate: 0, Low: 0",
+      "recommendation": "Review and remediate advisories via `npm audit` and dependency updates."
+    },
+    {
+      "severity": "INFO",
+      "category": "Secrets",
+      "file": "extension/src",
+      "message": "Zero committed API keys, plaintext secrets, or local user paths found.",
+      "recommendation": "Maintain zero-secret policy across repository."
+    }
+  ]
+}

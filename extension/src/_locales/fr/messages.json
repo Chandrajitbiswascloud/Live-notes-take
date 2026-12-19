@@ -1,0 +1,6 @@
+{
+  "appName": { "message": "FrameNotes" },
+  "appDescription": { "message": "Prise de notes vidéo par IA visuelle avec synchronisation locale Obsidian." },
+  "takeNotes": { "message": "Prendre des notes" }
+}
+

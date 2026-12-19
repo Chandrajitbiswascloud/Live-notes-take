@@ -1,0 +1,8 @@
+node_modules/
+extension/dist/
+chrome-extension/
+package-lock.json
+security/report.json
+security/report.md
+*.zip
+*.log

@@ -1,0 +1,6 @@
+{
+  "appName": { "message": "FrameNotes" },
+  "appDescription": { "message": "视觉AI视频笔记工具，捕获代码和数学公式并直接同步到Obsidian。" },
+  "takeNotes": { "message": "记录笔记" }
+}
+

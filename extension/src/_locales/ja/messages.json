@@ -1,0 +1,6 @@
+{
+  "appName": { "message": "FrameNotes" },
+  "appDescription": { "message": "動画を視覚的に分析し、コードや数式を抽出してObsidianに保存するAIノート作成ツール。" },
+  "takeNotes": { "message": "ノートを取る" }
+}
+

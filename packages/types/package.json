@@ -1,0 +1,58 @@
+{
+  "name": "@framenotes/types",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shared Zod schemas and TypeScript types for the FrameNotes monorepo",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./notes": {
+      "import": "./dist/notes.mjs",
+      "require": "./dist/notes.js",
+      "types": "./dist/notes.d.ts"
+    },
+    "./auth": {
+      "import": "./dist/auth.mjs",
+      "require": "./dist/auth.js",
+      "types": "./dist/auth.d.ts"
+    },
+    "./jobs": {
+      "import": "./dist/jobs.mjs",
+      "require": "./dist/jobs.js",
+      "types": "./dist/jobs.d.ts"
+    },
+    "./billing": {
+      "import": "./dist/billing.mjs",
+      "require": "./dist/billing.js",
+      "types": "./dist/billing.d.ts"
+    },
+    "./messages": {
+      "import": "./dist/messages.mjs",
+      "require": "./dist/messages.js",
+      "types": "./dist/messages.d.ts"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup src/index.ts src/notes.ts src/auth.ts src/jobs.ts src/billing.ts src/messages.ts --format cjs,esm --dts --clean",
+    "dev": "tsup src/index.ts src/notes.ts src/auth.ts src/jobs.ts src/billing.ts src/messages.ts --format cjs,esm --dts --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src/",
+    "test": "vitest run",
+    "clean": "rimraf dist"
+  },
+  "dependencies": {
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "tsup": "^8.2.0",
+    "typescript": "^5.5.0",
+    "rimraf": "^6.0.0"
+  }
+}

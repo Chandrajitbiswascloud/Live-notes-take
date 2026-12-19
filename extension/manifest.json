@@ -1,0 +1,71 @@
+{
+  "manifest_version": 3,
+  "name": "FrameNotes - Visual AI Notes for Video",
+  "short_name": "FrameNotes",
+  "version": "1.0.0",
+  "description": "Visual AI note-taker that watches the video, captures code & math, and syncs directly to your local Obsidian vault.",
+  "default_locale": "en",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Open FrameNotes Side Panel",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "permissions": ["sidePanel", "activeTab", "storage", "scripting"],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*",
+    "*://*.youtube.com/*",
+    "*://youtu.be/*",
+    "*://*.udemy.com/*",
+    "*://*.coursera.org/*",
+    "*://*.linkedin.com/*",
+    "*://*.vimeo.com/*",
+    "*://*.panopto.com/*",
+    "*://*.panopto.eu/*",
+    "*://*.bilibili.com/*",
+    "*://*.khanacademy.org/*",
+    "*://*.edx.org/*",
+    "*://*.loom.com/*",
+    "file://*/*"
+  ],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://youtu.be/*",
+        "*://*.udemy.com/*",
+        "*://*.coursera.org/*",
+        "*://*.linkedin.com/*",
+        "*://*.vimeo.com/*",
+        "*://*.panopto.com/*",
+        "*://*.panopto.eu/*",
+        "*://*.bilibili.com/*",
+        "*://*.khanacademy.org/*",
+        "*://*.edx.org/*",
+        "*://*.loom.com/*",
+        "file://*/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self';"
+  }
+}
