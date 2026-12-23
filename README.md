@@ -1,4 +1,4 @@
-# FrameNotes
+﻿# FrameNotes
 
 Turn watched lecture and tutorial videos into structured, local Markdown study notes with embedded screenshots synced directly to your Obsidian vault.
 
@@ -17,6 +17,25 @@ Turn watched lecture and tutorial videos into structured, local Markdown study n
 - **Playback, Seek & Speed Controls**: Play/pause, jump `-30s`/`-10s`/`+10s`/`+30s`, adjust playback speed (`0.5x`–`3.0x` UI, `0.1x`–`16x` API) with pitch preservation, and click `[mm:ss]` timestamp pills in Preview mode to jump right back to that moment.
 - **Local Obsidian Vault Sync**: Uses the browser's native File System Access API to save `.md` files (with escaped YAML frontmatter) and image attachments into your chosen local vault folder and optional subfolder.
 - **Multilingual Output**: Generate study notes in 13 languages directly from videos in any language.
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+  VID["HTML5 Video Tab / Local File"]
+  CS["Content Script (Frame Grab + 8x8 aHash Slide Detect)"]
+  PANEL["Side Panel UI (chrome.sidePanel, React + Vite)"]
+  STORE[("chrome.storage.local (Drafts + API Key)")]
+  GEM["Google Gemini API (gemini-2.0-flash, BYO Key)"]
+  VAULT["Local Obsidian Vault (.md + Images via File System Access API)"]
+
+  VID --> CS --> PANEL
+  PANEL <--> STORE
+  PANEL <-->|"frames + prompts"| GEM
+  PANEL -->|"sanitized Markdown + assets"| VAULT
+```
 
 ---
 
@@ -167,3 +186,4 @@ FrameNotes is intended **for personal study and educational note-taking only**. 
 ## License
 
 Released under the [MIT License](LICENSE).
+
